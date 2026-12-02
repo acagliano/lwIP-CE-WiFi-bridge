@@ -17,7 +17,7 @@ jobs:
       IDF_VERSION: ${{ steps.ci.outputs.IDF_VERSION }}
       LWIP_CE_REF: ${{ steps.ci.outputs.LWIP_CE_REF }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Load pinned versions
         id: ci
@@ -33,18 +33,18 @@ jobs:
     env:
       IDF_CCACHE_ENABLE: 0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: wifi_bridge
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cagscalclabs/lwip-ce
           ref: ${{ needs.versions.outputs.LWIP_CE_REF }}
           path: lwip-ce
           sparse-checkout: src/wireless
 
-      - uses: github/codeql-action/init@v4
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: c-cpp
           build-mode: manual
@@ -56,6 +56,6 @@ jobs:
           . "$IDF_PATH/export.sh"
           idf.py -C wifi_bridge set-target esp32s3 build
 
-      - uses: github/codeql-action/analyze@v4
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           checkout_path: ${{ github.workspace }}/wifi_bridge

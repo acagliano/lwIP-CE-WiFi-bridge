@@ -20,7 +20,7 @@ jobs:
     env:
       IDF_TARGET: ${{ matrix.target }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: wifi_bridge
 
@@ -28,7 +28,7 @@ jobs:
         id: ci
         run: grep -E '^[A-Z_]+=' wifi_bridge/.github/ci-versions.env >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cagscalclabs/lwip-ce
           ref: ${{ steps.ci.outputs.LWIP_CE_REF }}
@@ -36,14 +36,14 @@ jobs:
           sparse-checkout: src/wireless
 
       - name: Cache the component manager downloads
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: wifi_bridge/.idf-component-cache
           key: idf-components-${{ matrix.target }}-${{ steps.ci.outputs.IDF_VERSION }}-${{ hashFiles('wifi_bridge/main/idf_component.yml', 'wifi_bridge/dependencies.lock') }}
           restore-keys: idf-components-${{ matrix.target }}-${{ steps.ci.outputs.IDF_VERSION }}-
 
       - name: Build the firmware
-        uses: espressif/esp-idf-ci-action@v1.2.0
+        uses: espressif/esp-idf-ci-action@e6f5c74232b1ccd4c97ed641f1e48553853f1fd5 # v1.2.0
         env:
           IDF_COMPONENT_CACHE_PATH: ${{ github.workspace }}/wifi_bridge/.idf-component-cache
         with:
@@ -82,7 +82,7 @@ jobs:
             echo "Flash: \`esptool.py --chip ${IDF_TARGET} write_flash 0x0 lwip_wifi_bridge-${IDF_TARGET}-*-merged.bin\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lwip-wifi-bridge-${{ matrix.target }}
           path: dist/*
