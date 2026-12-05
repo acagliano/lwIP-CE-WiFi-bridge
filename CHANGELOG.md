@@ -6,6 +6,15 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-05
+
+### Changed
+
+- Allow bounded oversized ACM control frames for PQ crypto requests while
+  keeping ordinary network frames within the Ethernet MTU. The current
+  firmware does not implement ML-KEM or ML-DSA, so those requests fall back
+  to local calculation on lwIP-CE.
+
 ## [2.2.0] - 2026-12-01
 
 ### Added
