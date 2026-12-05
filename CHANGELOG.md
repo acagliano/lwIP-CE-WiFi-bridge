@@ -6,6 +6,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-05
+
+### Changed
+
+- Recognize ML-KEM-512 ACM opcodes and return the normal unsupported-operation
+  response so lwIP-CE can fall back to local decapsulation.
+
 ## [2.2.1] - 2026-12-05
 
 ### Changed
