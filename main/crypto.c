@@ -309,11 +309,12 @@ bool crypto_request(const uint8_t *frame, size_t length)
 {
     request_t *request;
 
-    /* CTL_OP_MLDSA44_VERIFY is 21 in the shared lwIP-CE protocol. This
-     * firmware revision has no ML-DSA provider, so handle() replies
-     * CTL_ST_BAD_REQUEST and the calculator verifies locally. */
+    /* The shared lwIP-CE protocol assigns 19-21 to ML-KEM-768 and
+     * ML-DSA-44. This firmware revision has no provider for them, so
+     * handle() replies CTL_ST_BAD_REQUEST and the calculator falls back. */
     if (length < CTL_HEADER || length > LWIP_WIFI_CONTROL_FRAME_MAX ||
-        ((frame[15] < CTL_OP_INFO || frame[15] > CTL_OP_SHA) && frame[15] != 21)) {
+        ((frame[15] < CTL_OP_INFO || frame[15] > CTL_OP_SHA) &&
+         frame[15] != 19 && frame[15] != 20 && frame[15] != 21)) {
         return false;
     }
     request = malloc(sizeof *request + length);
